@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
-:root{color-scheme:light;--bg:#f8f7f3;--ink:#0a0a0a;--soft:#5c5c5c;--rule:#d9d7d0;--code:#eeece5;--mark:#ffe600;
+:root{color-scheme:light;--bg:#f0ebdf;--ink:#0a0a0a;--soft:#575550;--rule:#d0cabb;--code:#e6e0d1;--mark:#ffe600;
   --serif:'STIX Two Text','Times New Roman',serif;--sans:'Hanken Grotesk',system-ui,sans-serif}
 :root[data-theme=black]{color-scheme:dark;--bg:#000;--ink:#f4f4f4;--soft:#a0a0a0;--rule:#2b2b2b;--code:#141414}
 *{box-sizing:border-box;min-width:0}
