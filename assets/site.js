@@ -264,4 +264,32 @@ const jump = () => {
   el.scrollIntoView();
 };
 addEventListener('hashchange', jump); jump();
+
+/* Visitor stats (Umami, no cookies): page views, what people click and how far they read */
+if (/[?&]me\b/.test(location.search)) { try { localStorage.setItem('umami.disabled', 1); alert('Done. Your visits from this browser are no longer counted.') } catch {} }
+if (C.analytics && !local) {
+  const s = document.createElement('script');
+  s.defer = true; s.src = 'https://cloud.umami.is/script.js';
+  s.dataset.websiteId = C.analytics; s.dataset.domains = 'mitishraina.github.io';
+  document.head.append(s);
+  const page = document.title.slice(0, 80), cut = (t, n) => String(t || '').trim().slice(0, n);
+  const track = (name, data) => { try { window.umami?.track(cut(name, 50), { ...data, page }) } catch {} };
+  document.addEventListener('click', e => {
+    const el = e.target.closest('a[href],button'); if (!el) return;
+    const href = el.getAttribute('href') || '', what = cut(el.getAttribute('aria-label') || el.textContent, 80);
+    const entry = cut(el.closest('.item')?.querySelector('h3').textContent, 80), about = entry && entry !== what ? { about: entry } : {};
+    if (/\.pdf$/i.test(href)) track('Open CV', about);
+    else if (el.target === '_blank' || /^mailto:/i.test(href)) track(`Open ${what}`, { ...about, link: href });
+    else if (el.closest('.toc')) track('Jump to section', { section: what });
+    else if (el.matches('button')) track(what, about);        // links inside the site already show up as page views
+  }, true);
+  if (prose) {
+    const marks = [25, 50, 75, 100];
+    addEventListener('scroll', () => {
+      if (document.querySelector('script[type="text/markdown"]')) return;   // the text is not on the page yet
+      const r = prose.getBoundingClientRect(), pct = (innerHeight - r.top) / r.height * 100;
+      while (marks.length && pct >= marks[0]) track(`Read ${marks.shift()}%`);
+    }, { passive: true });
+  }
+}
 }

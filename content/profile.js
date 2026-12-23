@@ -30,6 +30,10 @@ const profile = {
     "CV": "files/mitishraina.pdf",   // opens in a new tab. To update it, replace that file. Empty links are hidden.
   },
 
+  // Private visitor stats, seen only in your own Umami dashboard (cloud.umami.is). "" turns them off.
+  // To leave your own visits out, open https://mitishraina.github.io/?me once in each browser you use.
+  analytics: "937d2848-18c2-48be-a94c-f799e3bf3948",
+
   // The menu. To add a page, copy a folder (for example projects/) and add a line here.
   nav: {
     "Publications": "publications/",
