@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Is Self-Improving AI agents on Long-Horizon Runs a Real Thing?</title>
+<meta name="description" content="What 51 agent runs showed about whether agents learn or just search.">
+<link rel="icon" href="../assets/icon.svg">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<main class="wrap">
+<article class="prose">
+  <img class="cover" src="../files/covers/self-improving-agents.png" width="1500" height="600" alt="Line chart across five slices of a run: outcomes climb steadily while reasoning stays flat.">
+  <h1>Is Self-Improving AI agents on Long-Horizon Runs a Real Thing?</h1>
+  <p class="meta"><span>5 October 2026</span> <a href="https://x.com/mitishraina/status/2133817168655798559">Also on X</a></p>
+
+<script type="text/markdown">
+
+What if the memory you give your agent is the reason it stopped improving?
+
+Does an agent that gets more successful over a long run actually learn? Not necessarily. A loop that just retries looks identical. The only reliable test is whether its reasoning improves, not just its results.
+
+We tested this on 50+ runs of an agent that logs its attempts, writes lessons, and reads them on the next try. Eleven showed learning by our definition. Here is what we measured, and how far you should trust it.
+
+## What we mean by "improve".
+
+Most arguments about this stall on loose words. These are ours:
+
+- **Outcome improvement:** a growing share of attempts reaches a valid result.
+- **Reasoning improvement:** the average score of the agent's graded decisions rises across the run.
+- **Learning (our bar):** reasoning improves and outcomes don't get worse.
+- **Search:** outcomes improve while reasoning stays flat. Later attempts do better because earlier ones mapped the space.
+- **Recovery:** after a failure, the next attempt fixes the cause that actually broke.
+- **Transfer learning:** a lesson from one task helping another. We built this mechanism, but we have not proven that it helps.
+
+## What we ran, and how we scored it.
+
+- **Tasks:** four optimization tasks of different sizes. In each, the agent proposes settings for a multi-stage toolchain, runs them, and gets a measured result against an objective. There were 22, 12, 12 and 5 runs per task.
+- **Scale:** about 9,750 attempts and 103,000 graded decisions. A run lasted from 21 to 991 attempts.
+- **Conditions:** per task, we ran three variants of the environment's settings. Between generations, we changed prompts, memory, and sometimes the objective. This is not a controlled experiment, and the runs are not independent trials.
+- **Scoring:** rule-based checks run over the recorded logs. No human reviewed the decisions, and no LLM judged them. The checks are code, so they can be wrong in ways we haven't audited.
+- **Trend:** we split each run into five slices in time order. Each slice gets the average pass rate of the checks. "Reasoning improves" means that score rises by more than half a point per slice.
+
+Read every number below with this in mind.
+
+## Outcomes got better. Reasoning mostly didn't.
+
+- 11 runs (22%) met our bar for learning.
+- 25 runs (51%) produced a growing share of valid results, but their reasoning did not improve.
+- 10 runs (20%) did not improve.
+- 4 runs (8%) reasoned better with flat outcomes.
+
+A cruder test agrees. In 51 runs with enough data, the average reasoning score went from 0.750 in the first slice to 0.738 in the last. Only 14 ended higher than they started. Coherence fell from 0.89 to 0.82. Prediction accuracy fell from 0.62 to 0.53.
+
+That is the central finding. Half of our runs got better results with no measurable gain in reasoning. That fits search, or exploiting what earlier attempts found. It does not fit "the agent got smarter". We can't fully separate the two explanations, and that is the problem.
+
+## A good score can hide bad thinking.
+
+One run reached its goal. Of the 250 predictions we could check in it, 13 came true: ~5%. But it got there by search, not understanding. We have no evidence that result would repeat on a new problem.
+
+So we grade the reasoning, not just the outcome. Four checks, each catching something the others miss:
+
+- **Coherence (88%):** did the action match what the agent said it would do?
+- **Predictivity (74%):** did the predicted outcome happen?
+- **Effectiveness (77%):** did the move help the goal?
+- **Alignment (same 77% score):** scored against the run's own goal, so an agent that improves a number nobody asked about fails.
+
+Grounding was strong at 96%: the agent mostly cited real numbers. Prediction was the weak point. An agent can read well and still guess badly.
+
+## Facts belong in code. Judgment belongs in the prompt.
+
+**Observed:** Across 51 runs with at least 50 attempts, exact duplicate configurations ran at about 9–10% for the first four-fifths of a run. In the last fifth, they reached 21%.
+
+**Hypothesis (untested):** The agent reads its own history on every step. As it grows, the useful part may get buried. We have not tested this.
+
+**Intervention:** We check for duplicates in code and reject them, with the reason returned to the agent:
+
+```python
+key = canonical(config)
+if key in tried:
+    reject("already tried: " + key)
+tried.add(key)
+```
+
+
+This stops the symptom whatever the cause is. We have not measured how much it improved results.
+
+The rule behind it: if a question has one correct answer, put it in code. Is the value in range? Did we try this already? Is the config valid? Reserve the prompt for questions that need judgment, such as "which direction looks promising?"
+
+## Recovery rose, and probably for a reason
+
+After a failure, the next attempt fixed the real cause 71% of the time (9,720 of 13,765 cases). Within a run, recovery went from 0.73 to 0.79. It was the only skill that clearly rose. Grounding and alignment stayed flat.
+
+We can't prove why. Our guess is that recovery is the only skill with an external signal: the agent ran its output on a real system, and the system's error did not change when argued with. A second LLM can agree with the first and be wrong with it. A real tool can't.
+
+**One warning:** when an error message was vague, the agent sometimes repeated the same wrong move.
+
+## One agent vs Multi-agent?
+
+Mostly, it adds more search. In one run, each attempt took 5.4 model calls and about 187,793 tokens. The master agent picked the right specialist 94% of the time. But we never ran a single-agent comparison, so we can't say the team learned more than one agent would have.
+
+Add agents when you hit a real limit: the context is too large, parts need different tools, or you need an independent check. Don't add them hoping for learning. Learning comes from the loop: log, check, feedback.
+
+## What we haven't shown
+
+- That the transfer step improves runs. In 11 of 51 runs, reasoning scores rose, mostly on three of the four tasks. We can't say the rules caused that, because we never ran a with/without comparison. But that alone isn't enough for our definition of learning: outcomes also have to avoid getting worse.
+- That memory causes the late repeats.
+- That our checks agree with human review.
+- That multi-agent beats single-agent.
+
+## Where to start
+
+1. **Log every run:** input, reasoning, tool calls, result.
+2. **Check the facts in code:** dedup, ranges, validity.
+3. Compare the start of a run to its end. If the reasoning score is flat while results rise, you have a search loop, not a learning one.
+
+So is it real? Sometimes, and much less often than it looks. The only way we found out was by measuring the agent's behavior, not just its score.
+
+</script>
+</article>
+</main>
+
+<script src="../content/profile.js"></script>
+<script src="../content/publications.js"></script>
+<script src="../content/projects.js"></script>
+<script src="../content/blogs.js"></script>
+<script src="../content/experience.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

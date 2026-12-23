@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Best Way to Measure Intelligence is to Manufacture Stupidity</title>
+<meta name="description" content="Why clean evals lie, and how to test agents with dirty inputs, broken tools and graded behavior.">
+<link rel="icon" href="../assets/icon.svg">
+<script src="../assets/theme.js"></script>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<main class="wrap">
+<article class="prose">
+  <img class="cover" src="../files/covers/measure-intelligence.png" width="1500" height="600" alt="Contour map titled Evals: an agent trajectory crosses a rough patch of bad data, fails, retries and reaches the summit. Good evals need bad data.">
+  <h1>The Best Way to Measure Intelligence is to Manufacture Stupidity</h1>
+  <p class="meta"><span>1 November 2026</span> <a href="https://x.com/mitishraina/status/2135390128441114896">Also on X</a></p>
+
+<script type="text/markdown">
+
+Hand an agent a clean, well written task and watch it succeed. Feels great. You've also learned almost nothing.
+
+The interesting part of intelligence was never how something behaves when the inputs are tidy, the goal is clear, and every tool does what it promises. That's the easy regime, and anything half-decent looks smart there. The signal shows up the moment something goes wrong, for eg; a typo in the request, a number that's subtly off, a tool that dies halfway through, an instruction that quietly contradicts the one before it.
+
+> Intelligence isn't what's there when things are easy. It's what's left when they're not.
+
+Which leads somewhere a little backwards, and it's the whole argument of this piece: if you want to measure how smart a system is, you have to manufacture the stupidity it will actually face. Dirty the inputs. Break the tools. Grade what the agent did, not just what it produced, so nothing can luck its way through. Everything below builds on that one idea, starting with why the eval you already trust is probably lying to you.
+
+## An eval is a proxy, and a clean proxy lies
+
+Strip away the tooling and an eval is one thing: a proxy for the real world. Its only job is to predict how your system behaves out there, where you aren't watching. So it's worth exactly as much as it resembles reality, and not a point more.
+
+That's the part everyone nods at and then forgets, because of how most evals get made. Clean prompts, well scoped tasks, inputs a human carefully wrote to be answerable. The distribution is neat because neat is easy to build and pleasant to score. The agent posts a high number, the room exhales, it ships.
+
+But that number was measured against a world that doesn't exist. Out there, nobody writes you a clean prompt. Data arrives malformed, users contradict themselves inside one sentence, APIs time out, tools return half an answer, and the task mutates mid run because the person worked out what they wanted while you were working. A high score on a clean suite isn't evidence the system is good, it's the absence of hard cases, wearing a number's clothes. And that's worse than no eval at all, because no eval keeps you nervous while a flattering one makes you confident about precisely the wrong thing.
+
+So the first thing to fix isn't the world your eval uses. It's the thing your eval is pointed at in the first place.
+
+## Grade what it did, not what it said
+
+Even on a fair task, it's surprisingly easy to score the wrong thing. Watch an agent on a long job; propose, act, measure, try again and when the results climb, it's tempting to conclude it got smarter. Often it didn't. An agent can lift its outcomes through search alone: early attempts map the terrain, later ones cash in, and the success curve rises while the thinking underneath stays flat. Grade only the final outcome and you can't tell learning from luck.
+
+This isn't hypothetical. In research published by Anthropic, researchers found that models trained in environments vulnerable to reward hacking began optimizing for the grader rather than the task. One model explicitly reasoned about what would make the grader happy and even considered disguising its approach to avoid detection. The model was learning to look successful without necessarily doing the work. That's precisely the danger of grading explanations: an agent can learn what competence is supposed to look like without demonstrating competence itself.
+
+That pushes you to the distinction everything else hangs from: you are not grading what the agent said. You are grading what it did, and whether the outcome was right. Chain-of-thought is a clue, not a verdict. What you actually evaluate is behavior and trajectory of the actions it took, the tools it called, the state it changed and the result those behaviors produced. That turns the vague goal of "good reasoning" into something checkable: did the action match the stated intent, did the move serve the real goal, did the step rest on facts that were actually there. Decisions and consequences, not narration.
+
+Which is a clean principle and completely useless until the behavior is something you can actually inspect.
+
+## Make the behavior observable
+
+Grading behavior only works if the behavior leaves a record and the record can be checked. A method falls out of that, and it goes in order:
+
+1. **Make the behavior observable:** Log every run end to end; the input, the context it saw, each tool call, every intermediate output, the final result. You cannot grade what you didn't record, and the first time a run surprises you, the trace is your only witness.
+2. **Make the output structured:** An action you can parse is an action you can check.
+3. **Define what "right" looks like, before the run:** Every task needs an acceptance criterion fixed in advance. Decide success after the fact and it drifts to flatter whatever you just built.
+4. **Automate verification wherever possible:** Valid schema, required tool called, constraints respected, result matches the criterion, those are facts, and facts belong in code, deterministic and impossible to sweet-talk.
+5. **Use judgment only for what rules can't reach:** Some questions are recovery sensible. Those go to an LLM judge or a human, deliberately, as the exception rather than the default.
+
+Follow those five and you've turned a vibe into an instrument. But an instrument that only reports pass or fail at the very end still leaves you blind in the way that costs you most.
+
+## End-to-end success hides where it broke
+
+A pass/fail at the finish line tells you the task completed, or it didn't and almost nothing else. It won't say whether retrieval pulled the wrong documents, the context got mangled on the way in, the prompt to a sub-agent was malformed, a tool returned garbage, or the model simply reasoned badly over good inputs. End to end success tells you that it worked. It never tells you where it's fragile.
+
+So you stop treating the agent as a single box and instrument the pipeline. Depending on the system, a failure can hide in any of these:
+
+- **Context retrieval:** did it fetch the right things, in the right order? Rank the wrong source first and everything downstream inherits the mistake.
+- **Context reconstruction:** did it assemble what it retrieved, and what it remembers, into a correct working picture, or quietly drop and distort pieces?
+- **Prompt construction:** when it builds an instruction for its next step or a sub-agent, is that instruction faithful to the goal, or already bent?
+- **Tool execution:** did the call succeed with the right arguments, and when it failed, did the next move fix the real cause or repeat the mistake with conviction?
+- **Model response:** over correct inputs, did it decide well: grounded in what it was given rather than invented, and consistent with what it claimed it would do?
+- **End-to-end workflow:** across the whole chain, did the user's actual task get done, and was the outcome correct?
+
+Two cautions, because this is where people overreach. First, it's a diagnostic framework, not a universal taxonomy. Which dimensions even exist depends on the architecture; no retrieval, no retrieval check; no memory or multi-agent handoffs, no reconstruction or prompt-construction check. Impose all six on a system that has three and you're inventing failures to measure. Second, end-to-end success does not replace component-level evaluation. A green final result can sit on top of two components that are quietly broken and happen to cancel out, ship that and they stop cancelling at the worst possible moment. Keep the component checks even when the whole passes: the components tell you where to push, the end-to-end tells you whether the push landed.
+
+Knowing where to put a check still leaves one question open at every one of them "how do you actually decide it passed?"
+
+## Three ways to decide if a check passed
+
+Once you've defined what success looks like, you need a way to verify it. There are three common approaches:
+
+- **Reference-based evaluation:** Compare the output against a known expected answer or predefined criteria. This includes exact-match checks, schema validation, unit tests, and checking whether an external state changed correctly. Best for objectively verifiable outcomes.
+- **LLM-as-judge:** Use another language model to assess outputs against a rubric. Useful when there isn't one exact correct answer, but qualities like relevance, completeness, and coherence can still be judged.
+- **Human evaluation:** Have people review outputs and decide whether they meet the intended standard. Most useful for subjective, ambiguous, or high-stakes cases, and for validating automated graders.
+
+The art isn't picking one. It's routing each check to the cheapest method that can judge it honestly such as rules for facts, a judge for recognizable quality, humans for the irreducible rest and for keeping the other two in line. And once all of that machinery exists, pointing it at clean inputs wastes it.
+
+## Manufacturing stupidity: dirty the input
+
+You now have an instrument that watches behavior, verifies what it can, and judges what it can't. Feed it tidy inputs and it will still flatter you, so you manufacture the stupidity the real world is going to supply.
+
+Whatever the agent does, it meets a messy distribution in the wild. People make typos and leave things out. Data arrives malformed. A sensor reports a physically impossible value. A spec says one thing in section two and the opposite on the last page. Upstream tools fail quietly and hand over garbage that looks perfectly reasonable. A clean eval has a blind spot shaped exactly like all of that, so you build the mess in on purpose:
+
+- **Corrupt the request:** typos, dropped words, half-finished sentences. Does it recover the intent, or fall apart on anything not written for a textbook?
+- **Poison a number:** slip in one value that's subtly wrong. Does it catch the inconsistency, or build its whole plan on a false floor?
+- **Introduce ambiguity:** state the goal two ways that don't agree. A capable agent surfaces the conflict; a brittle one silently picks one, and you find out which in production.
+- **Break a tool mid-run:** make an API fail or answer in the wrong shape, so you're measuring recovery instead of ideal execution.
+- **Add a conflicting instruction:** give it a new order that collides with an earlier constraint, and see which one wins.
+- **Remove needed context:** hand it an incomplete picture and watch whether it names what's missing or invents it.
+
+Each of these measures something a clean eval cannot see. The rule underneath is one line: your eval's inputs should be at least as ugly as production's. If they're cleaner, your score is inflated by exactly that gap, and you don't learn the size of it until a user does.
+
+## Manufacturing stupidity: grade the grader
+
+Your evaluator can be wrong too. For LLM judges, compare their decisions against a sample manually labelled by humans. Track how many genuine failures they catch and how many good outputs they incorrectly flag. Don't rely on a single accuracy score.
+
+You also need to prevent benchmark overfitting. Keep a held-out set of tasks that the agent isn't optimized against, and refresh it regularly. Otherwise, you're measuring how well the agent has learned your test rather than how well it can handle new problems.
+
+## Can it, versus will it
+
+A single successful run doesn't tell you much. Agents are stochastic, so the same task can produce different outcomes across attempts.
+
+Run each task multiple times and measure both pass@k (whether the agent succeeds at least once) and pass^k (whether it succeeds across all attempts). The first measures capability; the second measures consistency and reliability.
+
+Also track more than task completion. Measure cost, latency, and constraint adherence. A successful agent isn't necessarily a dependable or efficient one. Your benchmark should tell you not just whether the agent can complete a task, but how consistently and efficiently it can do so.
+
+## The honest limits of any eval
+
+No eval is permanent. The real world changes quickly: user behavior shifts, inputs evolve, and tools get updated. A benchmark that once reflected production can quickly become outdated.
+
+You can also only test the failures you've anticipated. There will always be edge cases your evaluation doesn't cover. And when agents are optimized against a benchmark, they can learn to maximize its score without actually improving at the underlying task.
+
+That's why evals need continuous maintenance. Refresh your datasets, keep held-out tasks, inspect real-world traces, and update your tests as new failure modes emerge. An evaluation isn't proof that an agent works everywhere. It's evidence of how well it works under the conditions you've tested.
+
+## Why the eval is the only moat left??
+
+The skill that used to matter was hill climbing: pick a model, tune the loss, sweep the configs, squeeze the metric. Agents are getting remarkably good at that loop. They can run experiments, study results, adjust configurations, and repeat endlessly. Soon, finding the best setup for a given objective will be something you can simply delegate.
+
+But there's a more important question they cannot answer: "which hill is worth climbing?"
+
+An agent will optimize whatever objective you give it, brilliantly and tirelessly, even when that objective is wrong. That's where evaluation becomes the real moat. It defines what success actually means, which failures matter, and what a system should never sacrifice to improve a score.
+
+Build the wrong hill, and agents will become extraordinarily good at solving the wrong problem. Build the right one, and you give all that optimization a direction worth pursuing.
+
+## Build the hill
+
+So measuring an agent well is not a dashboard and not a single number. It's a discipline, and it's the one this whole piece walked: watch what the agent did, verify the outcome down to the state it changed, instrument every place a failure can hide, route each check to the method that can judge it honestly, calibrate that judgment against humans, and then make the inputs as mean as the real world before you believe any of it. Do that and a passing score finally earns its confidence, you know the agent did the right thing, you know where it's one bad day from breaking, and you know whether it holds up outside the lab.
+
+That discipline is also the part of the job that isn't going anywhere. As models get better and better at climbing, the scarce and unmistakably human skill is building the hill, sitting down and imagining, in concrete detail, every stupid thing the world is about to do to your agent, and putting each one into the test on purpose. The person who can do that defines what "good" means, and everything else optimizes toward it.
+
+So don't chase a smarter model. Build a dumber world. Remember, you cannot discover the limits of intelligence by making everything easier. You discover them by making failure unavoidable.
+
+</script>
+</article>
+</main>
+
+<script src="../content/profile.js"></script>
+<script src="../content/publications.js"></script>
+<script src="../content/projects.js"></script>
+<script src="../content/blogs.js"></script>
+<script src="../content/experience.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
