@@ -53,7 +53,7 @@ const detail = (p, brief) => {
 const more = (p, brief) => brief && p.points?.length ? `<a href="${esc(p.href)}">Read more</a>` : '';
 const project = (p, brief) => item({ ...p, time: when(p.date), body: `${detail(p, brief)}<div class="acts">${linkRow(p.links)}${more(p, brief)}</div>` });
 const post = p => item({ ...p, time: when(p.date), body: `<p>${esc(p.where)}</p>${p.links ? `<div class="acts">${linkRow(p.links)}</div>` : ''}` });
-const job = (p, brief) => item({ ...p, time: p.end ? `${when(p.start)} to ${when(p.end)}` : when(p.start), body: `<p class="place">${logo(p)}${rich(p.where)}</p>${detail(p, brief)}` });
+const job = (p, brief) => item({ ...p, time: p.end ? `${when(p.start)} to ${when(p.end)}` : when(p.start), body: `<p class="place">${logo(p)}<span>${rich(p.where)}</span></p>${p.note ? `<p class="note">${rich(p.note)}</p>` : ''}${detail(p, brief)}` });
 const render = { publications: pub, projects: project, blogs: post, experience: job, education: job, achievements: post };
 
 /* Header and footer, shared by every page */

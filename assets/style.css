@@ -94,6 +94,7 @@ section h2 a,.item h3 a{padding-bottom:.12em;background-origin:padding-box;backg
 .item b{font-weight:600;color:var(--ink)}
 .item em{font-family:var(--serif);font-size:1.04em}
 .place{display:flex;align-items:center;gap:10px;margin-block:5px 8px}
+.note{font-size:15px;margin:-2px 0 8px}
 .logo{width:30px;height:30px;border-radius:7px;object-fit:contain;flex:none}
 span.logo{border:1px solid var(--rule);display:grid;place-items:center;font:500 17px var(--serif);color:var(--ink)}
 .item .text{color:var(--ink);margin-top:4px}

@@ -1,5 +1,5 @@
 /* EXPERIENCE, EDUCATION and ACHIEVEMENTS. Copy a { ... }, block to add one.
-   end: "now" for something current. An empty list hides its section.
+   end: "present" for something current. note: an optional small line under the company. An empty list hides its section.
    summary shows on the home page, points on the Experience page.
    logo: an image in files/logos/. Left as "", it shows the first letter. */
 
@@ -7,10 +7,11 @@ const experience = [
   {
     title: "ML Research Intern",
     where: "[FastCode AI](https://www.fastcode.ai/)",
+    note: "Research advised by [Dr. Arjun Jain](https://www.arjunjain.co.in/)",
     logo: "files/logos/fastcode.svg",
     start: "2026-07",
-    end: "now",
-    summary: "Led research into autonomous AI systems for complex engineering workflows, focusing on how memory-driven LLM agents can reason, adapt, and improve over extended design cycles. Developed a hierarchical multi-agent framework for RTL-to-GDSII optimization, bringing together specialized agents for timing, area, and routability to achieve 90% sign-off closure. To make this process more efficient and reliable, introduced multi-fidelity exploration and trajectory-based evaluation, expanding the search space by 35× while reducing time-to-closure by 23%. Beyond chip design, contributed to research on world models for autonomous driving, exploring JEPA-based representations and predictive rollouts to improve closed-loop performance by 12%. Also contributed 25+ merged pull requests, advancing model implementations and benchmarking across diverse driving scenarios.",
+    end: "present",
+    summary: "Led research on self-improving autonomous AI Agents for long-horizon reasoning for PPA closure as a combinatorial search where each evaluation runs NP-hard placement and routing on chip designs, focusing on how memory-driven LLM agents can reason, adapt, and improve over extended design cycles. Developed a hierarchical multi-agent framework for RTL-to-GDSII optimization, bringing together specialized agents for timing, area, and routability to achieve 90% sign-off closure. To make this process more efficient and reliable, introduced multi-fidelity exploration and trajectory-based evaluation, expanding the search space by 35× while reducing time-to-closure by 23%. Beyond chip design, contributed to research on world models for autonomous driving, exploring JEPA-based representations and predictive rollouts to improve closed-loop performance by 12%. Also contributed 25+ merged pull requests, advancing model implementations and benchmarking across diverse driving scenarios.",
     points: [
       "Led research on self-improving, memory-driven LLM agents for long-horizon autonomous PPA closure, modeling RTL-to-GDSII flow tuning in OpenROAD as a combinatorial search over flow parameters from synthesis to sign-off stage where each evaluation runs NP-hard placement and routing.",
       "Architected a hierarchical multi-agent system with an orchestrator coordinating specialized timing, area, and routability agents, achieving 90% sign-off closure; built an evaluation and regression framework with 15+ trajectory-level metrics across 30+ trajectories, gating agent changes and improving reasoning faithfulness by 19%.",
@@ -21,7 +22,7 @@ const experience = [
   },
   {
     title: "Software Engineering Intern",
-    where: "Spleen AI (acquired by Naukri)",
+    where: "Spleen AI (acquired by [Info Edge](https://www.infoedge.in/) (parent of naukri.com))",
     logo: "files/logos/spleen.png",
     start: "2025-06",
     end: "2025-08",
@@ -41,9 +42,9 @@ const experience = [
     summary: "Collaborated with a team of interns to revamp Park-it-Up's frontend, improving page load speeds by 15% and refining cross-device experiences. Worked closely with the UX team to improve key user journeys, integrated secure payment workflows, and resolved interface and data-rendering issues to strengthen overall product reliability.",
     points: [
       "Collaborated with 3 interns and re-engineered front-end components for Park-it-Up, resulting in a 15% faster loading speed and enhanced user experience.",
+      "Integrated secure payment gateways with authentication and compliance best practices, and fixed data rendering issues to improve system reliability and user experience.",
       "Initiated a successful collaboration with the UX team to refine user engagement on key applications, boosting user satisfaction by 10%.",
       "Detected and fixed pixel-level UI inconsistencies, ensuring design fidelity across devices and viewports.",
-      "Integrated secure payment gateways with authentication and compliance best practices, and fixed data rendering issues to improve system reliability and user experience.",
       "Engaged in continuous learning initiatives to keep up with industry trends and apply insights to drive increased user engagement.",
       "Skills & Tools: TypeScript, Next.js, React.js, Node.js, Express.js, Tailwind CSS, Git, GitHub",
     ],
@@ -56,7 +57,7 @@ const education = [
     where: "Vivekananda Institute of Professional Studies - TC",
     start: "",
     end: "",
-    text: "Expected graduation in 2027.",
+    text: "Expected graduation by 2027.",
   },
 ];
 
