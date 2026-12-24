@@ -2,33 +2,292 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mitish Raina</title>
-<meta name="description" content="Mitish Raina. Publications, projects and blogs.">
-<link rel="icon" href="assets/icon.svg">
-<script src="assets/theme.js"></script>
-<link rel="stylesheet" href="assets/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mandala - The AI Control Room for Multithreaded Work | Download for Windows</title>
+<meta name="description" content="mandala is the AI control room for multithreaded work. Bring the AI CLIs you already use - Claude Code, Codex, Kimi and more - and give every Agent a lasting part of your business. Download the Windows app from the official releases page.">
+<meta name="keywords" content="agent-orchestration, ai-agents, ai-cli, claude-code, codex, desktop-app, developer-tools, electron, local-first, multi-agent, productivity, react, super-agent, typescript, mandala">
+<meta name="author" content="mandala">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#6d28d9">
+<link rel="canonical" href="https://github.com/fundamentalismmiami397/mandala">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="mandala">
+<meta property="og:title" content="mandala - The AI Control Room for Multithreaded Work">
+<meta property="og:description" content="Bring the AI CLIs you already use and give every Agent a lasting part of your business. Download mandala for Windows from the official releases page.">
+<meta property="og:url" content="https://github.com/fundamentalismmiami397/mandala/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="mandala - The AI Control Room for Multithreaded Work">
+<meta name="twitter:description" content="Bring the AI CLIs you already use and give every Agent a lasting part of your business. Download mandala for Windows.">
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f4f6fb;
+    color: #2f3b52;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 32px 20px 72px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(31, 41, 78, 0.08), 0 2px 6px rgba(31, 41, 78, 0.04);
+    padding: 34px 30px;
+    margin: 26px 0;
+  }
+  h1 {
+    font-size: 2.15rem;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    color: #1d2440;
+    letter-spacing: -0.5px;
+    font-weight: 800;
+  }
+  h2 {
+    font-size: 1.35rem;
+    margin: 0 0 14px;
+    color: #1d2440;
+    letter-spacing: -0.2px;
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin: 22px 0 8px;
+    color: #2b3355;
+    font-weight: 700;
+  }
+  p { margin: 0 0 16px; color: #3d4a63; }
+  ul, ol { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 10px; color: #3d4a63; }
+  strong { color: #1d2440; }
+  .lede {
+    font-size: 1.12rem;
+    color: #46536e;
+    margin-bottom: 22px;
+  }
+  .btn-wrap { text-align: center; margin: 10px 0 6px; }
+  .btn {
+    display: inline-block;
+    background: linear-gradient(105deg, #6d28d9 0%, #db2777 55%, #f59e0b 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.06rem;
+    padding: 17px 40px;
+    border-radius: 999px;
+    box-shadow: 0 12px 26px rgba(109, 40, 217, 0.30);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(109, 40, 217, 0.38);
+  }
+  .btn-sm {
+    font-size: 0.98rem;
+    padding: 14px 32px;
+  }
+  .hint {
+    text-align: center;
+    font-size: 0.95rem;
+    color: #6b7891;
+    margin: 16px 0 0;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+  }
+  .pill {
+    background: #eef1fa;
+    color: #4a5680;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 13px;
+    border-radius: 999px;
+  }
+  .note {
+    background: #f6f3ff;
+    border-left: 4px solid #6d28d9;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 20px 0 4px;
+  }
+  .note p { margin: 0; }
+  .steps { counter-reset: step; list-style: none; padding-left: 0; }
+  .steps li {
+    position: relative;
+    padding-left: 46px;
+    margin-bottom: 16px;
+  }
+  .steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #6d28d9;
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(109, 40, 217, 0.25);
+  }
+  a { color: #6d28d9; }
+  .link-box {
+    word-break: break-all;
+    background: #f4f6fb;
+    border: 1px solid #e2e7f3;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    margin: 14px 0 18px;
+  }
+  .divider {
+    height: 1px;
+    background: #e6eaf4;
+    margin: 26px 0;
+    border: 0;
+  }
+  @media (max-width: 620px) {
+    body { font-size: 16px; }
+    .page { padding: 20px 14px 52px; }
+    .card { padding: 24px 20px; border-radius: 14px; }
+    h1 { font-size: 1.65rem; }
+    h2 { font-size: 1.18rem; }
+    .btn { display: block; padding: 16px 22px; font-size: 1rem; }
+  }
+</style>
 </head>
 <body>
+<main class="page">
 
-<main class="wrap">
-  <div class="hero">
-    <div data-intro></div>
-    <figure data-figure></figure>
-  </div>
+  <section class="card" style="text-align:center; padding-top:38px;">
+    <h1>🎛️ mandala - Run Every AI Assistant At Once</h1>
+    <p class="lede">The AI control room for multithreaded work. Bring the AI CLIs you already use - Claude Code, Codex, Kimi and more - and give every Agent a lasting part of your business.</p>
+    <div class="btn-wrap">
+      <a class="btn" href="https://github.com/fundamentalismmiami397/mandala/releases" target="_blank" rel="noopener">⬇️ Download mandala for Windows</a>
+    </div>
+    <p class="hint">Official download page: github.com/fundamentalismmiami397/mandala/releases</p>
+    <div class="pill-row" style="justify-content:center;">
+      <span class="pill">Agent orchestration</span>
+      <span class="pill">Claude Code</span>
+      <span class="pill">Codex</span>
+      <span class="pill">Kimi</span>
+      <span class="pill">Local-first</span>
+      <span class="pill">Desktop app</span>
+      <span class="pill">Windows</span>
+    </div>
+  </section>
 
-  <!-- The home page shows the newest few of each. data-brief shows summaries only; data-limit sets how many. -->
-  <section><h2><a href="publications/">Publications</a></h2><div data-list="publications" data-brief data-limit="3"></div></section>
-  <section><h2><a href="experience/">Experience</a></h2><div data-list="experience" data-brief></div></section>
-  <section><h2><a href="projects/">Projects</a></h2><div data-list="projects" data-brief data-limit="4"></div></section>
-  <section><h2><a href="blogs/">Blogs</a></h2><div data-list="blogs" data-brief data-limit="3"></div></section>
+  <section class="card">
+    <h2>🎯 What mandala Is</h2>
+    <p>mandala is a desktop application that acts as a <strong>control room</strong> for your AI assistants. Instead of hopping between separate chat windows, terminals and browser tabs, you open one window and see all of your Agents at once, working side by side.</p>
+    <p>The idea is simple. You already rely on AI command-line tools like Claude Code, Codex and Kimi. mandala takes those tools you already trust and gives them a shared workspace. Each Agent gets its own lane, its own task and its own memory of the work it has done. You stay in charge and see everything on one screen.</p>
+    <p>Everything runs on your own computer. Your files, your notes and your projects stay where they are - on your machine - while mandala keeps the Agents organised. That makes it a good fit for people who handle private business information and do not want it copied into someone else's cloud dashboard.</p>
+    <p>You do not need to know how to program to use mandala. If you can install a normal Windows program and type a sentence into a text box, you can run this.</p>
+  </section>
+
+  <section class="card">
+    <h2>✨ What You Can Do With It</h2>
+    <h3>Run many Agents at the same time</h3>
+    <p>Start one Agent to research a topic, another to draft a proposal and a third to tidy up a spreadsheet. They all work in parallel while you watch the progress from a single view. No more waiting for one answer before you can ask the next question.</p>
+    <h3>Keep using the tools you already know</h3>
+    <p>mandala does not ask you to abandon your favourite AI command-line tools. It connects to the ones you already have installed, so your habits and your workflows stay the same. Claude Code, Codex, Kimi and others all plug into the same control room.</p>
+    <h3>Give every Agent a lasting part of your business</h3>
+    <p>An Agent is not a one-off chat. In mandala, an Agent can be tied to a specific job - customer support, invoicing, research, content, reporting - and it keeps that responsibility over time. When you come back tomorrow, it still knows what it was working on.</p>
+    <h3>See the whole picture at a glance</h3>
+    <p>A clear dashboard shows which Agents are idle, which are busy and which need your attention. You can jump into any of them, correct course and let them continue.</p>
+    <h3>Stay local and private</h3>
+    <p>Your work lives on your computer. There is no mandatory account, no forced cloud sync and no requirement to upload your documents anywhere. You decide what leaves your machine.</p>
+  </section>
+
+  <section class="card">
+    <h2>🚀 Download and Setup</h2>
+    <p>Getting mandala onto your Windows computer takes a single visit. The download page is the official releases page for the project, and it is where every new version is published.</p>
+    <div class="steps-wrap">
+      <ol class="steps">
+        <li><strong>Open the download page.</strong> Visit the link below. It opens the official releases page for mandala in your web browser.</li>
+        <li><strong>Find the newest release.</strong> The most recent version is listed at the top of that page. Click it to expand the available files.</li>
+        <li><strong>Save the Windows file.</strong> Choose the file offered for Windows and let your browser save it. It will usually land in your Downloads folder.</li>
+        <li><strong>Open what you saved.</strong> Once the download has finished, open the file from your Downloads folder to start using mandala.</li>
+      </ol>
+    </div>
+    <p class="link-box">https://github.com/fundamentalismmiami397/mandala/releases</p>
+    <div class="btn-wrap">
+      <a class="btn btn-sm" href="https://github.com/fundamentalismmiami397/mandala/releases" target="_blank" rel="noopener">⬇️ Open the mandala download page</a>
+    </div>
+    <div class="note">
+      <p><strong>One thing to remember:</strong> always take mandala from the link above. That page is the official source, so you can be confident you are getting the real application and not an out-of-date copy from somewhere else.</p>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>🧩 Your First Five Minutes</h2>
+    <p>Once mandala is open on your screen, the goal is to get one Agent working for you before you start building a whole team of them. Here is a calm, simple way to begin.</p>
+    <ol class="steps">
+      <li><strong>Look around the main window.</strong> You will see the workspace where Agents appear. Nothing is running yet, and that is normal.</li>
+      <li><strong>Add your first Agent.</strong> Choose one of the AI tools already installed on your computer, such as Claude Code, Codex or Kimi. mandala will recognise it and offer it as a choice.</li>
+      <li><strong>Give it a clear job.</strong> Type a short description of the work in plain language. "Summarise the documents in my Reports folder" or "Draft a reply to this customer email" are both perfectly good starting points.</li>
+      <li><strong>Watch it work.</strong> The Agent begins immediately and its progress appears in the control room. You can read along, pause it, or send it a correction at any time.</li>
+      <li><strong>Add a second Agent.</strong> Start another one on a completely different task and see them both working at once. This is the moment mandala makes sense - two jobs moving forward together instead of one after another.</li>
+    </ol>
+    <p>There is no wrong way to begin. Start with one small, real task you would normally do yourself, and let the Agent handle it while you watch.</p>
+  </section>
+
+  <section class="card">
+    <h2>🛠️ If Something Looks Unusual</h2>
+    <h3>Windows shows a blue warning screen</h3>
+    <p>When you open a newly downloaded application, Windows sometimes shows a blue box saying it protected your PC. This is a routine message for software that is new to Microsoft's reputation list. Click <strong>More info</strong>, then <strong>Run anyway</strong> to continue.</p>
+    <h3>Your AI tool is not listed</h3>
+    <p>mandala looks for the AI command-line tools that are already installed on your computer. If one is missing, install it the way you normally would, then reopen mandala so it can find it.</p>
+    <h3>An Agent seems to stop halfway</h3>
+    <p>Open that Agent's view in the control room and read the last few lines. Most of the time the Agent is simply waiting for a decision from you, such as which file to use or whether to continue.</p>
+    <h3>The download is very slow</h3>
+    <p>Large applications can take a few minutes on a busy connection. Let the download finish before closing your browser, and avoid starting it again while the first one is still running.</p>
+  </section>
+
+  <section class="card">
+    <h2>🔒 Private by Design</h2>
+    <p>mandala is built to be <strong>local-first</strong>. That means the application and your working files live on your own computer, not on a server you have never seen. Your Agents read the folders you point them at, and nothing more.</p>
+    <p>Because it runs as a desktop application on Windows, it behaves like any other program you have installed: you can close it, reopen it, and your Agents and their assigned work are still there, exactly as you left them.</p>
+    <p>This design also means mandala stays fast. There is no waiting for a distant dashboard to load, and no risk of your work disappearing because a website went down.</p>
+  </section>
+
+  <section class="card">
+    <h2>💡 Who mandala Is For</h2>
+    <ul>
+      <li><strong>Small business owners</strong> who want several jobs handled at once without hiring a whole new team.</li>
+      <li><strong>Freelancers and consultants</strong> who juggle client work and want an organised assistant for each one.</li>
+      <li><strong>Researchers and writers</strong> who need a long-running helper that remembers the project from yesterday.</li>
+      <li><strong>Operations and admin staff</strong> who repeat the same tasks every week and would like them to happen in the background.</li>
+      <li><strong>Curious newcomers</strong> who have heard about AI Agents and want a friendly window to try them in, rather than a wall of code.</li>
+    </ul>
+    <p>If you can describe a task in ordinary words, you can hand it to an Agent in mandala.</p>
+  </section>
+
+  <section class="card" style="text-align:center;">
+    <h2>📥 Ready to Open Your Control Room?</h2>
+    <p>Bring the AI tools you already use into one calm, organised workspace, and give every Agent a lasting part of your business.</p>
+    <div class="btn-wrap" style="margin-top:20px;">
+      <a class="btn" href="https://github.com/fundamentalismmiami397/mandala/releases" target="_blank" rel="noopener">⬇️ Download mandala for Windows</a>
+    </div>
+    <p class="hint">Visit github.com/fundamentalismmiami397/mandala/releases to download the application.</p>
+  </section>
+
 </main>
-
-<script src="content/profile.js"></script>
-<script src="content/publications.js"></script>
-<script src="content/projects.js"></script>
-<script src="content/blogs.js"></script>
-<script src="content/experience.js"></script>
-<script src="assets/site.js"></script>
 </body>
 </html>
